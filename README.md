@@ -1,91 +1,155 @@
-# AI-Powered Lost and Found Matcher
+# 🔍 AI-Powered Lost & Found Matching System
 
-An AI-based Lost and Found web application designed to make it easier to report and manage lost and found items.
+An intelligent Lost and Found platform designed to help people report missing belongings and discover potentially matching found items.
 
-Users can report a lost item or a found item by providing details such as the item name, category, description, color, brand, location, date, and an image.
+The project combines a web-based reporting system with Python-based text and image similarity techniques to support lost-and-found item matching.
 
-The project will later use AI-based techniques to identify possible matches between lost and found items.
+## ✨ Features
 
----
+- 🔐 User authentication and account management
+- 📝 Report lost and found items
+- 🖼️ Upload item images
+- 📋 Browse and manage item reports
+- 🔎 Text similarity matching
+- 🎨 Image similarity comparison
+- 💬 User messaging and communication
+- 🔔 Notifications and verification requests
+- 👥 Community features
+- 📱 Responsive web interface
 
-## Problem Statement
+## 🤖 Matching Approach
 
-Traditional lost and found systems often depend on manual searching and text-based descriptions. It can be difficult and time-consuming to find a matching item when many lost and found reports exist.
+The project includes two Python-based matching modules:
 
-This project aims to develop an AI-powered system that can help identify possible matches between lost and found items using item information and images.
+**Text Similarity**
+- Tokenizes item descriptions.
+- Compares shared words.
+- Calculates a similarity score.
 
----
+**Image Similarity**
+- Perceptual Hash (pHash)
+- Difference Hash (dHash)
+- Average Hash (aHash)
+- RGB color histogram comparison
 
-## Current Features
+The image similarity score combines these techniques using weighted values:
 
-The following features have been completed:
+| Technique | Weight |
+|---|---:|
+| pHash | 40% |
+| dHash | 25% |
+| aHash | 15% |
+| Color similarity | 20% |
 
-- Home Page
-- Navigation Bar
-- Project introduction
-- Report Lost Item page
-- Report Found Item page
-- Lost item reporting form
-- Found item reporting form
-- Item category selection
-- Item description fields
-- Color and brand fields
-- Location and date fields
-- Image upload field
-- Basic responsive styling
+## 🛠️ Tech Stack
 
----
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
 
-## Current Pages
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
 
-### Home Page
+**Image Processing**
+- Pillow
+- ImageHash
+- NumPy
 
-The home page introduces the project and provides two main options:
+**Database & Services**
+- MySQL
+- Cloudinary
+- Python dotenv
 
-- Report Lost Item
-- Report Found Item
-
-### Report Lost Item
-
-Users can enter information about a lost item.
-
-Fields include:
-
-- Item Name
-- Category
-- Description
-- Color
-- Brand
-- Lost Location
-- Date Lost
-- Item Image
-
-### Report Found Item
-
-Users can enter information about a found item.
-
-Fields include:
-
-- Item Name
-- Category
-- Description
-- Color
-- Brand
-- Found Location
-- Date Found
-- Item Image
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-AI-Powered-Lost-and-Found-Matcher/
+AI-Powered-Lost-Found-Matching-System/
+│
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── image_matcher.py
+│   ├── text_matcher.py
+│   └── test files
 │
 ├── index.html
+├── login.html
+├── signup.html
+├── community.html
+├── items.html
+├── item-detail.html
 ├── report-lost.html
 ├── report-found.html
+├── my-reports.html
+├── messages.html
+├── notifications.html
+├── verification-requests.html
 │
+├── auth.js
+├── script.js
+├── items.js
+├── item-detail.js
+├── messages.js
+├── notifications.js
 ├── style.css
-│
+├── auth.css
+├── notifications.css
+├── config.js
+├── requirements.txt
 └── README.md
+```
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AtharvaLohakare/AI-Powered-Lost-Found-Matching-System.git
+```
+
+### 2. Install dependencies
+
+```bash
+cd AI-Powered-Lost-Found-Matching-System
+pip install -r requirements.txt
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file and configure the required database and service credentials.
+
+```env
+DATABASE_URL=your_database_connection
+```
+
+Configure any additional credentials required by your application.
+
+### 4. Run the backend
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+### 5. Open the frontend
+
+Open `index.html` using a local development server.
+
+## 🎯 Project Goal
+
+To make the process of finding lost belongings easier by combining digital reporting, image comparison, and text similarity techniques in one platform.
+
+## 👨‍💻 Developer
+
+**Atharva Lohakare**
+
+GitHub: [@AtharvaLohakare](https://github.com/AtharvaLohakare)
+
+Portfolio: [atharvalohakare.netlify.app](https://atharvalohakare.netlify.app/)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
